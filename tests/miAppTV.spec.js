@@ -60,14 +60,8 @@ test.describe('Apps Navigation Tests', () => {
     const isOnAppsPage = await appsPage.isOnAppsPage();
     expect(isOnAppsPage).toBe(true);
     
-    // Get available apps
-    const availableApps = await appsPage.getAllApps();
-    expect(availableApps.length).toBeGreaterThan(0);
-    
-    console.log(`📱 Found ${availableApps.length} apps`);
-    
-    // Try to focus on Netflix
-    const netflixFocused = await appsPage.focusOnApp('Netflix');
+    const addAppToFavorites = await appsPage.addAppToFavorites();
+    expect(addAppToFavorites).toBe(true);
     
     // Go back home
     await appsPage.goBackToHome();

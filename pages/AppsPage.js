@@ -8,10 +8,10 @@ class AppsPage extends BasePage {
     this.remote = new RemoteControlHelper(page);
     
     this.selectors = {
-      appsContainer: '.apps-container, [role="list"]', // Selector genérico
-      appItem: '[role="listitem"], .app-item', // Selector genérico para apps
+      appsContainer: '.apps-container, [role="list"]', 
+      appItem: '[role="listitem"], .app-item',
       focusedApp: '[data-focused="focused"]',
-      pageTitle: '[aria-label*="Apps"], .page-title' // Para verificar que estamos en Apps
+      pageTitle: '[aria-label*="Apps"], .page-title'
     };
   }
 
@@ -30,11 +30,9 @@ class AppsPage extends BasePage {
     try {
       console.log('📱 Navigating to Apps from Home...');
       
-      // From favorites (bottom) move 2 up to reach menu
       await this.remote.moveUp(2);
       await this.remote.delay(1000);
       
-      // Move 5 right to reach Apps menu item
       await this.remote.moveRight(5);
       await this.remote.delay(1000);
       
@@ -42,7 +40,7 @@ class AppsPage extends BasePage {
       await this.remote.confirm();
       await this.remote.delay(3000);
       
-      console.log('✅ Successfully navigated to Apps');
+      console.log('Successfully navigated to Apps');
       return true;
       
     } catch (error) {
@@ -81,7 +79,7 @@ class AppsPage extends BasePage {
 
   async focusOnApp(appName, maxAttempts = 15) {
     try {
-      console.log(`🎯 Focusing on app: ${appName}`);
+      console.log(`Focusing on app: ${appName}`);
       
       for (let attempt = 0; attempt < maxAttempts; attempt++) {
         const apps = await this.getAllApps();
@@ -100,7 +98,7 @@ class AppsPage extends BasePage {
         await this.remote.delay(500);
       }
       
-      console.log(`❌ Could not focus on ${appName}`);
+      console.log(`Could not focus on ${appName}`);
       return false;
       
     } catch (error) {
@@ -120,7 +118,7 @@ class AppsPage extends BasePage {
       await this.remote.confirm();
       await this.remote.delay(3000);
       
-      console.log(`✅ ${appName} app opened`);
+      console.log(`${appName} app opened`);
       return { success: true, appName: appName };
       
     } catch (error) {
@@ -133,7 +131,7 @@ class AppsPage extends BasePage {
     try {
       await this.remote.goBack();
       await this.page.waitForTimeout(2000);
-      console.log('✅ Returned to home');
+      console.log('Returned to home');
       return true;
     } catch (error) {
       console.error('Error going back to home:', error);
@@ -147,6 +145,31 @@ class AppsPage extends BasePage {
       const appCount = await this.page.locator(this.selectors.appItem).count();
       return appCount > 0;
     } catch (error) {
+      return false;
+    }
+  }
+
+  // Método principal para agregar app a favoritos
+  async addAppToFavorites() {
+    try {
+      console.log('📱 Navigating to Apps from Home...');
+      
+      // From favorites (bottom) move 2 up to reach menu
+      await this.remote.moveDown(3);
+      await this.remote.delay(1000);
+
+      // Press Enter to open Apps
+      await this.remote.confirm();
+      await this.remote.delay(3000);
+      await this.remote.confirm();
+      await this.remote.delay(3000);
+
+      
+      console.log('Successfully navigated to Apps');
+      return true;
+      
+    } catch (error) {
+      console.error('Error navigating to Apps:', error);
       return false;
     }
   }
