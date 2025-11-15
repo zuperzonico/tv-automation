@@ -140,11 +140,10 @@ class AppsPage extends BasePage {
       await this.remote.confirm();
       await this.remote.delay(3000);
 
-      return true;
+      return { success: true };
       
     } catch (error) {
-      return false;
-    }
+      return { success: false, error: error.message };     }
   }
 }
 
