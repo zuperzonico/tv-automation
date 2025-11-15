@@ -14,26 +14,18 @@ test.describe('TV App Removal Tests', () => {
   test('should remove first removable app from favorites', async ({ page }) => {
     const homePage = await setupTest(page);
     
-    console.log('\n=== 🧪 Starting App Removal Test ===');
-    
     // Get initial count
     const initialCount = await homePage.getFavoriteAppsCount();
-    console.log(`📊 Initial apps: ${initialCount}`);
     
     // Remove first removable app
     const result = await homePage.removeFirstAppFromFavorites();
     
     // Verify result
     if (result.success) {
-      console.log(`✅ TEST PASSED: ${result.removedApp} was removed`);
-      
       // Verify final count
       const finalCount = await homePage.getFavoriteAppsCount();
-      console.log(`📊 Final apps: ${finalCount}`);
-      
       expect(finalCount).toBe(initialCount - 1);
     } else {
-      console.log(`❌ TEST FAILED: ${result.error}`);
       if (!result.error.includes('No removable')) {
         throw new Error(result.error);
       }
@@ -42,7 +34,6 @@ test.describe('TV App Removal Tests', () => {
 });
 
 test.describe('Apps Navigation Tests', () => {
-  
   test('should navigate to Apps menu from home', async ({ page }) => {
     const appsPage = new AppsPage(page);
     
@@ -50,9 +41,7 @@ test.describe('Apps Navigation Tests', () => {
     await appsPage.goTo('/');
     await appsPage.waitForTimeout(5000);
     
-    console.log('\n=== 🧪 Starting Apps Navigation Test ===');
-    
-    // Navigate to Apps using the simple method
+    // Navigate to Apps
     const navigated = await appsPage.navigateToAppsFromHome();
     expect(navigated).toBe(true);
     
@@ -60,12 +49,11 @@ test.describe('Apps Navigation Tests', () => {
     const isOnAppsPage = await appsPage.isOnAppsPage();
     expect(isOnAppsPage).toBe(true);
     
+    // Add app to favorites
     const addAppToFavorites = await appsPage.addAppToFavorites();
-    expect(addAppToFavorites).toBe(true);
+    expect(addAppToFavorites.success).toBe(true);
     
     // Go back home
     await appsPage.goBackToHome();
-    
-    console.log('✅ Apps navigation test completed');
   });
 });

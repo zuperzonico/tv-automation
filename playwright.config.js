@@ -15,10 +15,10 @@ module.exports = defineConfig({
     ['json', { outputFolder: 'test-results/json' }],
     ['line']
   ],
-  logLevel: 'warning', // Solo muestra warnings y errores
-  quiet: false, // No silenciar completamente
+  logLevel: 'warning',
+  quiet: true,
   use: {
-    baseURL: 'https://app.titanos.tv',
+    baseURL: process.env.BASE_URL,
     actionTimeout: 10000,
     navigationTimeout: 15000,
     trace: 'on-first-retry',
